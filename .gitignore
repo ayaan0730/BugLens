@@ -1,0 +1,21 @@
+﻿# Python
+venv/
+__pycache__/
+.pytest_cache/
+
+# Bug reports contain device data and are large
+samples/
+*.zip
+
+# Generated reports (the sample in docs/ is kept)
+/*.html
+
+# Android
+android/.gradle/
+android/.idea/
+android/local.properties
+android/build/
+android/app/build/
+android/app/.cxx/
+*.iml
+.DS_Store

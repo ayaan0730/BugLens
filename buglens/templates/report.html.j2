@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BugLens - {{ source }}</title>
+<style>
+  :root { --bg:#0f1115; --card:#171a21; --line:#262b36; --text:#e6e8ee; --muted:#8b93a7;
+          --critical:#ef4444; --high:#f97316; --medium:#eab308; --low:#3b82f6; --ok:#22c55e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); }
+  .wrap { max-width:1000px; margin:0 auto; padding:32px 20px; }
+  header { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap;
+           border-bottom:1px solid var(--line); padding-bottom:16px; }
+  h1 { margin:0; font-size:26px; letter-spacing:-.5px; }
+  h1 span { color:var(--muted); font-weight:400; font-size:16px; }
+  h2 { font-size:15px; text-transform:uppercase; letter-spacing:1px; color:var(--muted); margin:28px 0 12px; }
+  .sub { color:var(--muted); font-size:13px; }
+  .verdict { padding:6px 14px; border-radius:999px; font-weight:600; font-size:13px; }
+  .v-critical { background:#ef44441f; color:var(--critical); }
+  .v-high     { background:#f973161f; color:var(--high); }
+  .v-medium   { background:#eab3081f; color:var(--medium); }
+  .v-ok       { background:#22c55e1f; color:var(--ok); }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:20px; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .stat b { display:block; font-size:28px; line-height:1.1; }
+  .stat span { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.5px; }
+  .stat.critical b { color:var(--critical); } .stat.high b { color:var(--high); }
+  .stat.medium b { color:var(--medium); }     .stat.low b { color:var(--low); }
+  .device { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px;
+            display:grid; grid-template-columns:170px 1fr; gap:4px 16px; font-size:13px; }
+  .device dt { color:var(--muted); }
+  .device dd { margin:0; font-family:ui-monospace,Consolas,monospace; word-break:break-all; }
+  .finding { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--line);
+             border-radius:10px; padding:16px 18px; margin-bottom:12px; }
+  .finding.critical { border-left-color:var(--critical); } .finding.high { border-left-color:var(--high); }
+  .finding.medium { border-left-color:var(--medium); }     .finding.low { border-left-color:var(--low); }
+  .top { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .badge { font-size:11px; font-weight:700; text-transform:uppercase; padding:2px 8px; border-radius:4px; color:#fff; }
+  .badge.critical { background:var(--critical); } .badge.high { background:var(--high); }
+  .badge.medium { background:var(--medium); color:#1a1a1a; } .badge.low { background:var(--low); }
+  .kind { color:var(--muted); font-size:12px; }
+  .title { font-weight:600; font-size:15px; }
+  .time { margin-left:auto; color:var(--muted); font-size:12px; font-family:ui-monospace,Consolas,monospace; }
+  .summary { margin:8px 0 10px; }
+  .hint { font-size:13px; color:var(--muted); border-top:1px dashed var(--line); padding-top:8px; margin-top:8px; }
+  .hint b { color:var(--text); font-weight:600; }
+  details summary { cursor:pointer; color:var(--muted); font-size:12px; user-select:none; }
+  pre { background:#0b0d11; border:1px solid var(--line); border-radius:6px; padding:10px 12px; margin:8px 0 0;
+        overflow-x:auto; font:12px/1.45 ui-monospace,Consolas,monospace; white-space:pre; }
+  .empty { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:24px; text-align:center; color:var(--ok); }
+  footer { color:var(--muted); font-size:12px; margin-top:28px; text-align:center; }
+  @media (max-width:640px) { .stats { grid-template-columns:repeat(2,1fr); } .device { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <h1>BugLens <span>Android bug report diagnosis</span></h1>
+      <div class="sub">{{ source }} &middot; generated {{ generated }}</div>
+    </div>
+    <div class="verdict v-{{ verdict_level }}">{{ verdict_text }}</div>
+  </header>
+
+  <div class="stats">
+    {% for sev, n in counts.items() %}
+    <div class="stat {{ sev }}"><b>{{ n }}</b><span>{{ sev }}</span></div>
+    {% endfor %}
+  </div>
+
+  {% if device %}
+  <h2>Device</h2>
+  <dl class="device">
+    {% for k, v in device.items() %}<dt>{{ k }}</dt><dd>{{ v }}</dd>{% endfor %}
+  </dl>
+  {% endif %}
+
+  <h2>Findings ({{ findings|length }})</h2>
+  {% for f in findings %}
+  <div class="finding {{ f.severity }}">
+    <div class="top">
+      <span class="badge {{ f.severity }}">{{ f.severity }}</span>
+      <span class="kind">{{ kind_label.get(f.kind, f.kind) }}</span>
+      <span class="title">{{ f.title }}</span>
+      {% if f.time %}<span class="time">{{ f.time }}</span>{% endif %}
+    </div>
+    <div class="summary">{{ f.summary }}</div>
+    {% if f.evidence %}
+    <details>
+      <summary>Evidence ({{ f.evidence|length }} lines)</summary>
+      <pre>{{ f.evidence|join("\n") }}</pre>
+    </details>
+    {% endif %}
+    {% if hints.get(f.kind) %}<div class="hint"><b>What to check:</b> {{ hints[f.kind] }}</div>{% endif %}
+  </div>
+  {% else %}
+  <div class="empty">No problems detected in this bug report.</div>
+  {% endfor %}
+
+  <footer>Generated by BugLens &middot; crash &middot; ANR &middot; native crash &middot; low memory &middot; wakelock &middot; thermal</footer>
+</div>
+</body>
+</html>

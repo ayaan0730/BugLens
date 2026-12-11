@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BugLens - app_report.zip</title>
+<style>
+  :root { --bg:#0f1115; --card:#171a21; --line:#262b36; --text:#e6e8ee; --muted:#8b93a7;
+          --critical:#ef4444; --high:#f97316; --medium:#eab308; --low:#3b82f6; --ok:#22c55e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); }
+  .wrap { max-width:1000px; margin:0 auto; padding:32px 20px; }
+  header { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap;
+           border-bottom:1px solid var(--line); padding-bottom:16px; }
+  h1 { margin:0; font-size:26px; letter-spacing:-.5px; }
+  h1 span { color:var(--muted); font-weight:400; font-size:16px; }
+  h2 { font-size:15px; text-transform:uppercase; letter-spacing:1px; color:var(--muted); margin:28px 0 12px; }
+  .sub { color:var(--muted); font-size:13px; }
+  .verdict { padding:6px 14px; border-radius:999px; font-weight:600; font-size:13px; }
+  .v-critical { background:#ef44441f; color:var(--critical); }
+  .v-high     { background:#f973161f; color:var(--high); }
+  .v-medium   { background:#eab3081f; color:var(--medium); }
+  .v-ok       { background:#22c55e1f; color:var(--ok); }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:20px; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .stat b { display:block; font-size:28px; line-height:1.1; }
+  .stat span { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.5px; }
+  .stat.critical b { color:var(--critical); } .stat.high b { color:var(--high); }
+  .stat.medium b { color:var(--medium); }     .stat.low b { color:var(--low); }
+  .device { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px;
+            display:grid; grid-template-columns:170px 1fr; gap:4px 16px; font-size:13px; }
+  .device dt { color:var(--muted); }
+  .device dd { margin:0; font-family:ui-monospace,Consolas,monospace; word-break:break-all; }
+  .finding { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--line);
+             border-radius:10px; padding:16px 18px; margin-bottom:12px; }
+  .finding.critical { border-left-color:var(--critical); } .finding.high { border-left-color:var(--high); }
+  .finding.medium { border-left-color:var(--medium); }     .finding.low { border-left-color:var(--low); }
+  .top { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .badge { font-size:11px; font-weight:700; text-transform:uppercase; padding:2px 8px; border-radius:4px; color:#fff; }
+  .badge.critical { background:var(--critical); } .badge.high { background:var(--high); }
+  .badge.medium { background:var(--medium); color:#1a1a1a; } .badge.low { background:var(--low); }
+  .kind { color:var(--muted); font-size:12px; }
+  .title { font-weight:600; font-size:15px; }
+  .time { margin-left:auto; color:var(--muted); font-size:12px; font-family:ui-monospace,Consolas,monospace; }
+  .summary { margin:8px 0 10px; }
+  .hint { font-size:13px; color:var(--muted); border-top:1px dashed var(--line); padding-top:8px; margin-top:8px; }
+  .hint b { color:var(--text); font-weight:600; }
+  details summary { cursor:pointer; color:var(--muted); font-size:12px; user-select:none; }
+  pre { background:#0b0d11; border:1px solid var(--line); border-radius:6px; padding:10px 12px; margin:8px 0 0;
+        overflow-x:auto; font:12px/1.45 ui-monospace,Consolas,monospace; white-space:pre; }
+  .empty { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:24px; text-align:center; color:var(--ok); }
+  footer { color:var(--muted); font-size:12px; margin-top:28px; text-align:center; }
+  @media (max-width:640px) { .stats { grid-template-columns:repeat(2,1fr); } .device { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <h1>BugLens <span>Android bug report diagnosis</span></h1>
+      <div class="sub">app_report.zip &middot; generated 2026-12-11 05:01</div>
+    </div>
+    <div class="verdict v-critical">Critical stability problems</div>
+  </header>
+
+  <div class="stats">
+    
+    <div class="stat critical"><b>2</b><span>critical</span></div>
+    
+    <div class="stat high"><b>1</b><span>high</span></div>
+    
+    <div class="stat medium"><b>3</b><span>medium</span></div>
+    
+    <div class="stat low"><b>1</b><span>low</span></div>
+    
+  </div>
+
+  
+  <h2>Device</h2>
+  <dl class="device">
+    <dt>Captured</dt><dd>2026-12-11 04:46:40</dd><dt>Build</dt><dd>sdk_gphone64_x86_64-userdebug 15 AE3A.240806.043 12960925 dev-keys</dd><dt>Build fingerprint</dt><dd>google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys</dd><dt>Kernel</dt><dd>Linux version 6.6.50-android15-8-g8adecb593e9b-ab12525588</dd><dt>Uptime</dt><dd>up 0 weeks, 0 days, 1 hour, 32 minutes,  load average: 0.74, 0.34, 0.18</dd><dt>Bugreport format version</dt><dd>2.0</dd>
+  </dl>
+  
+
+  <h2>Findings (7)</h2>
+  
+  <div class="finding critical">
+    <div class="top">
+      <span class="badge critical">critical</span>
+      <span class="kind">App crash</span>
+      <span class="title">App crash in com.buglens.app (x2)</span>
+      <span class="time">12-11 04:45:00.817 -&gt; 12-11 04:45:31.051</span>
+    </div>
+    <div class="summary">java.lang.IllegalStateException: BugLens test: checkout failed  |  Root cause: java.lang.NullPointerException</div>
+    
+    <details>
+      <summary>Evidence (23 lines)</summary>
+      <pre>12-11 04:45:00.817 10209 14563 14563 E AndroidRuntime: FATAL EXCEPTION: main
+12-11 04:45:00.817 10209 14563 14563 E AndroidRuntime: Process: com.buglens.app, PID: 14563
+12-11 04:45:00.817 10209 14563 14563 E AndroidRuntime: java.lang.IllegalStateException: BugLens test: checkout failed
+12-11 04:45:00.817 10209 14563 14563 E AndroidRuntime: 	at com.buglens.app.MainActivity.javaCrash(MainActivity.kt:51)
+12-11 04:45:00.817 10209 14563 14563 E AndroidRuntime: 	at com.buglens.app.MainActivity.onCreate$lambda$4(MainActivity.kt:36)
+12-11 04:45:00.817 10209 14563 14563 E AndroidRuntime: 	at com.buglens.app.MainActivity$$ExternalSyntheticLambda1.invoke(D8$$SyntheticClass:0)
+12-11 04:45:00.817 10209 14563 14563 E AndroidRuntime: 	at com.buglens.app.MainActivity.onCreate$addButton$lambda$3$lambda$2(MainActivity.kt:32)
+12-11 04:45:00.817 10209 14563 14563 E AndroidRuntime: 	at com.buglens.app.MainActivity$$ExternalSyntheticLambda0.onClick(D8$$SyntheticClass:0)
+12-11 04:45:00.817 10209 14563 14563 E AndroidRuntime: 	at android.view.View.performClick(View.java:8028)
+12-11 04:45:00.817 10209 14563 14563 E AndroidRuntime: 	at android.view.View.performClickInternal(View.java:8005)
+12-11 04:45:00.817 10209 14563 14563 E AndroidRuntime: 	at android.view.View.-$$Nest$mperformClickInternal(Unknown Source:0)
+12-11 04:45:00.817 10209 14563 14563 E AndroidRuntime: 	at android.view.View$PerformClick.run(View.java:31229)
+12-11 04:45:00.817 10209 14563 14563 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:959)
+12-11 04:45:00.817 10209 14563 14563 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+12-11 04:45:00.817 10209 14563 14563 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-11 04:45:00.817 10209 14563 14563 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:317)
+12-11 04:45:00.817 10209 14563 14563 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:8705)
+12-11 04:45:00.817 10209 14563 14563 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-11 04:45:00.817 10209 14563 14563 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+12-11 04:45:00.817 10209 14563 14563 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-11 04:45:00.817 10209 14563 14563 E AndroidRuntime: Caused by: java.lang.NullPointerException
+12-11 04:45:00.817 10209 14563 14563 E AndroidRuntime: 	at com.buglens.app.MainActivity.javaCrash(MainActivity.kt:49)
+12-11 04:45:00.817 10209 14563 14563 E AndroidRuntime: 	... 16 more</pre>
+    </details>
+    
+    <div class="hint"><b>What to check:</b> Open the first stack frame from your own package and check the &#39;Caused by&#39; line for the real root cause.</div>
+  </div>
+  
+  <div class="finding critical">
+    <div class="top">
+      <span class="badge critical">critical</span>
+      <span class="kind">Native crash</span>
+      <span class="title">Native crash in com.buglens.app</span>
+      <span class="time">2026-12-11 04:46:09.349305908+0530</span>
+    </div>
+    <div class="summary">signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000000</div>
+    
+    <details>
+      <summary>Evidence (14 lines)</summary>
+      <pre>[FS/data/tombstones/tombstone_01]
+signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000000
+#00 pc 0000000000000798  /data/app/~~hThhS2as7bu-uiIsPBM4yw==/com.buglens.app-AtEqxRRqE52ReSfpIGadbQ==/base.apk!libapp.so (offset 0x4000) (Java_com_buglens_app_MainActivity_crashNative+24) (BuildId: 4973834149cb4b6442f19fbe8a0eea6afd64f8fb)
+#01 pc 000000000022b5eb  /apex/com.android.art/lib64/libart.so (art_quick_generic_jni_trampoline+219) (BuildId: 62338b1c62e3991543c9b8b8bae2b361)
+#02 pc 0000000000212154  /apex/com.android.art/lib64/libart.so (art_quick_invoke_stub+756) (BuildId: 62338b1c62e3991543c9b8b8bae2b361)
+#03 pc 0000000000474bf5  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+181) (BuildId: 62338b1c62e3991543c9b8b8bae2b361)
+#04 pc 00000000005f92f3  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall&lt;false&gt;(art::ArtMethod*, art::Thread*, art::ShadowFrame&amp;, art::Instruction const*, unsigned short, bool, art::JValue*)+2339) (BuildId: 62338b1c62e3991543c9b8b8bae2b361)
+#05 pc 0000000000233101  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp&lt;false&gt;(art::interpreter::SwitchImplContext*)+14913) (BuildId: 62338b1c62e3991543c9b8b8bae2b361)
+#06 pc 000000000022d2e5  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+5) (BuildId: 62338b1c62e3991543c9b8b8bae2b361)
+#07 pc 0000000000001384  /data/app/~~hThhS2as7bu-uiIsPBM4yw==/com.buglens.app-AtEqxRRqE52ReSfpIGadbQ==/base.apk (com.buglens.app.MainActivity.onCreate$lambda$6+0)
+#08 pc 00000000005f1de9  /apex/com.android.art/lib64/libart.so (art::interpreter::Execute(art::Thread*, art::CodeItemDataAccessor const&amp;, art::ShadowFrame&amp;, art::JValue, bool, bool) (.__uniq.112435418011751916792819755956732575238)+505) (BuildId: 62338b1c62e3991543c9b8b8bae2b361)
+#09 pc 00000000005f85f7  /apex/com.android.art/lib64/libart.so (art::interpreter::ArtInterpreterToInterpreterBridge(art::Thread*, art::CodeItemDataAccessor const&amp;, art::ShadowFrame*, art::JValue*)+103) (BuildId: 62338b1c62e3991543c9b8b8bae2b361)
+#10 pc 00000000005f92d9  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall&lt;false&gt;(art::ArtMethod*, art::Thread*, art::ShadowFrame&amp;, art::Instruction const*, unsigned short, bool, art::JValue*)+2313) (BuildId: 62338b1c62e3991543c9b8b8bae2b361)
+#11 pc 0000000000233364  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp&lt;false&gt;(art::interpreter::SwitchImplContext*)+15524) (BuildId: 62338b1c62e3991543c9b8b8bae2b361)</pre>
+    </details>
+    
+    <div class="hint"><b>What to check:</b> Symbolize the backtrace with ndk-stack or llvm-addr2line using the BuildId. Look for null, freed or out-of-bounds pointers.</div>
+  </div>
+  
+  <div class="finding high">
+    <div class="top">
+      <span class="badge high">high</span>
+      <span class="kind">ANR</span>
+      <span class="title">ANR in com.buglens.app</span>
+      <span class="time">12-11 04:45:18.754</span>
+    </div>
+    <div class="summary">Input dispatching timed out (8928999 com.buglens.app/com.buglens.app.MainActivity (server) is not responding. Waited 5003ms</div>
+    
+    <details>
+      <summary>Evidence (45 lines)</summary>
+      <pre>12-11 04:45:18.754  1000   627 14685 E ActivityManager: ANR in com.buglens.app (com.buglens.app/.MainActivity)
+12-11 04:45:18.754  1000   627 14685 E ActivityManager: PID: 14654
+12-11 04:45:18.754  1000   627 14685 E ActivityManager: Reason: Input dispatching timed out (8928999 com.buglens.app/com.buglens.app.MainActivity (server) is not responding. Waited 5003ms for MotionEvent(deviceId=12, eventTime=5470257937000, source=TOUCHSCREEN | STYLUS, displayId=0, action=DOWN, actionButton=0x00000000, flags=0x00000080, metaState=0x00000000, buttonState=0x00000000, classification=NONE, edgeFlags=0x00000000, xPrecision=30.3, yPrecision=13.7, xCursorPosition=nan, yCursorPosition=nan, pointers=[0: (604.0, 723.9)]), policyFlags=0x62000000).
+12-11 04:45:18.754  1000   627 14685 E ActivityManager: Parent: com.buglens.app/.MainActivity
+12-11 04:45:18.754  1000   627 14685 E ActivityManager: ErrorId: bc0c8a52-342a-4ea1-b81e-4381dd4badd3
+12-11 04:45:18.754  1000   627 14685 E ActivityManager: Frozen: false
+12-11 04:45:18.754  1000   627 14685 E ActivityManager: Load: 0.48 / 0.17 / 0.12
+12-11 04:45:18.754  1000   627 14685 E ActivityManager: ----- Output from /proc/pressure/memory -----
+12-11 04:45:18.754  1000   627 14685 E ActivityManager: some avg10=0.71 avg60=0.48 avg300=0.26 total=14447736
+12-11 04:45:18.754  1000   627 14685 E ActivityManager: full avg10=0.53 avg60=0.33 avg300=0.14 total=7562133
+12-11 04:45:18.754  1000   627 14685 E ActivityManager: ----- End output from /proc/pressure/memory -----
+12-11 04:45:18.754  1000   627 14685 E ActivityManager: ----- Output from /proc/pressure/cpu -----
+12-11 04:45:18.754  1000   627 14685 E ActivityManager: some avg10=3.19 avg60=1.91 avg300=1.47 total=245031521
+12-11 04:45:18.754  1000   627 14685 E ActivityManager: full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+12-11 04:45:18.754  1000   627 14685 E ActivityManager: ----- End output from /proc/pressure/cpu -----
+
+--- main thread (from ANR trace) ---
+&#34;main&#34; prio=5 tid=1 Sleeping
+  | group=&#34;main&#34; sCount=1 ucsCount=0 flags=1 obj=0x722869b8 self=0x71be10485010
+  | sysTid=14654 nice=-10 cgrp=top-app sched=0/0 handle=0x71bf7e4fbd18
+  | state=S schedstat=( 337137126 143495340 469 ) utm=19 stm=14 core=1 HZ=100
+  | stack=0x7ffc47df2000-0x7ffc47df4000 stackSize=8188KB
+  | held mutexes=
+  at java.lang.Thread.sleep(Native method)
+  - sleeping on &lt;0x0b3ecee4&gt; (a java.lang.Object)
+  at java.lang.Thread.sleep(Thread.java:450)
+  - locked &lt;0x0b3ecee4&gt; (a java.lang.Object)
+  at java.lang.Thread.sleep(Thread.java:355)
+  at com.buglens.app.MainActivity.onCreate$lambda$5(MainActivity.kt:37)
+  at com.buglens.app.MainActivity$$ExternalSyntheticLambda2.invoke(D8$$SyntheticClass:0)
+  at com.buglens.app.MainActivity.onCreate$addButton$lambda$3$lambda$2(MainActivity.kt:32)
+  at com.buglens.app.MainActivity$$ExternalSyntheticLambda0.onClick(D8$$SyntheticClass:0)
+  at android.view.View.performClick(View.java:8028)
+  at android.view.View.performClickInternal(View.java:8005)
+  at android.view.View.-$$Nest$mperformClickInternal(unavailable:0)
+  at android.view.View$PerformClick.run(View.java:31229)
+  at android.os.Handler.handleCallback(Handler.java:959)
+  at android.os.Handler.dispatchMessage(Handler.java:100)
+  at android.os.Looper.loopOnce(Looper.java:232)
+  at android.os.Looper.loop(Looper.java:317)
+  at android.app.ActivityThread.main(ActivityThread.java:8705)
+  at java.lang.reflect.Method.invoke(Native method)
+  at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+  at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+DumpLatencyMs: 34.5751</pre>
+    </details>
+    
+    <div class="hint"><b>What to check:</b> The main thread was blocked for more than 5 s. Read the main-thread stack: move disk, network, locks and heavy work off the UI thread.</div>
+  </div>
+  
+  <div class="finding medium">
+    <div class="top">
+      <span class="badge medium">medium</span>
+      <span class="kind">Low memory</span>
+      <span class="title">Low-memory kills (24)</span>
+      <span class="time">12-11 04:46:32.391 -&gt; 12-11 04:46:39.378</span>
+    </div>
+    <div class="summary">24 process(es) killed by lmkd, ~3484 MB freed. Reason: low watermark is breached; low watermark is breached and swap is low (162940kB &lt; 189896kB); low watermark is breached and swap is low (165400kB &lt; 189896kB); low watermark is breached and swap is low (170400kB &lt; 189896kB); low watermark is breached and swap is low (171912kB &lt; 189896kB); low watermark is breached and swap is low (173440kB &lt; 189896kB); low watermark is breached and swap is low (173604kB &lt; 189896kB); low watermark is breached and swap is low (182752kB &lt; 189896kB). Most killed: com.google.android.apps.safetyhub x1, com.google.android.dialer x1, com.google.android.rkpdapp x1, com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 x1, com.google.android.tts x1. Biggest victim: com.buglens.app (1217 MB RSS) - likely the memory hog</div>
+    
+    <details>
+      <summary>Evidence (15 lines)</summary>
+      <pre>12-11 04:46:32.391  lmkd   178   178 I lowmemorykiller: Kill &#39;com.google.android.apps.safetyhub&#39; (10049), uid 10129, oom_score_adj 975 to free 96500kB rss, 30176kB swap; reason: low watermark is breached
+12-11 04:46:32.489  lmkd   178   178 I lowmemorykiller: Kill &#39;com.google.android.dialer&#39; (10114), uid 10130, oom_score_adj 965 to free 100920kB rss, 31500kB swap; reason: low watermark is breached
+12-11 04:46:32.595  lmkd   178   178 I lowmemorykiller: Kill &#39;com.google.android.rkpdapp&#39; (10198), uid 10186, oom_score_adj 965 to free 94848kB rss, 19716kB swap; reason: low watermark is breached
+12-11 04:46:32.699  lmkd   178   178 I lowmemorykiller: Kill &#39;com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0&#39; (12518), uid 90000, oom_score_adj 960 to free 87848kB rss, 21828kB swap; reason: low watermark is breached
+12-11 04:46:32.801  lmkd   178   178 I lowmemorykiller: Kill &#39;com.google.android.tts&#39; (10234), uid 10165, oom_score_adj 955 to free 96500kB rss, 26852kB swap; reason: low watermark is breached
+12-11 04:46:32.903  lmkd   178   178 I lowmemorykiller: Kill &#39;com.android.providers.calendar&#39; (6985), uid 10100, oom_score_adj 955 to free 97540kB rss, 19124kB swap; reason: low watermark is breached
+12-11 04:46:32.955  lmkd   178   178 I lowmemorykiller: Kill &#39;com.android.chrome:privileged_process0&#39; (12570), uid 10145, oom_score_adj 950 to free 109564kB rss, 31496kB swap; reason: low watermark is breached
+12-11 04:46:33.013  lmkd   178   178 I lowmemorykiller: Kill &#39;com.google.android.configupdater&#39; (10322), uid 10135, oom_score_adj 945 to free 92152kB rss, 19304kB swap; reason: low watermark is breached
+12-11 04:46:33.105  lmkd   178   178 I lowmemorykiller: Kill &#39;com.android.traceur&#39; (3444), uid 10127, oom_score_adj 945 to free 90812kB rss, 19780kB swap; reason: low watermark is breached
+12-11 04:46:33.188  lmkd   178   178 I lowmemorykiller: Kill &#39;com.android.chrome&#39; (3270), uid 10145, oom_score_adj 940 to free 169824kB rss, 36836kB swap; reason: low watermark is breached
+12-11 04:46:33.315  lmkd   178   178 I lowmemorykiller: Kill &#39;android.process.acore&#39; (2123), uid 10091, oom_score_adj 935 to free 97988kB rss, 27120kB swap; reason: low watermark is breached
+12-11 04:46:33.418  lmkd   178   178 I lowmemorykiller: Kill &#39;com.android.printspooler&#39; (5965), uid 10126, oom_score_adj 935 to free 91148kB rss, 19780kB swap; reason: low watermark is breached
+12-11 04:46:33.506  lmkd   178   178 I lowmemorykiller: Kill &#39;com.google.android.apps.photos&#39; (12530), uid 10168, oom_score_adj 930 to free 174112kB rss, 51336kB swap; reason: low watermark is breached
+12-11 04:46:33.604  lmkd   178   178 I lowmemorykiller: Kill &#39;com.google.android.partnersetup&#39; (14275), uid 10132, oom_score_adj 925 to free 86036kB rss, 31988kB swap; reason: low watermark is breached
+12-11 04:46:33.707  lmkd   178   178 I lowmemorykiller: Kill &#39;com.google.android.gms.unstable&#39; (2532), uid 10143, oom_score_adj 925 to free 136844kB rss, 45008kB swap; reason: low watermark is breached</pre>
+    </details>
+    
+    <div class="hint"><b>What to check:</b> Background (cached) kills are normal. Foreground or visible kills mean real pressure: profile memory and check for leaks (Memory Profiler, LeakCanary).</div>
+  </div>
+  
+  <div class="finding medium">
+    <div class="top">
+      <span class="badge medium">medium</span>
+      <span class="kind">Battery drain</span>
+      <span class="title">Long wakelock: buglens_test</span>
+      
+    </div>
+    <div class="summary">Kernel wakelock held for 90s in one stretch (total 90s, acquired 1x, now Inactive). Keeps the CPU awake and drains the battery.</div>
+    
+    <details>
+      <summary>Evidence (1 lines)</summary>
+      <pre>| buglens_test                   |    --- | Kernel | Inactive |            1 |      90149ms |      90149ms |            1 |            0 |            0 |                  0ms |        2832945ms |</pre>
+    </details>
+    
+    <div class="hint"><b>What to check:</b> Always release wakelocks in a finally block, use acquire(timeout), and prefer WorkManager for background work.</div>
+  </div>
+  
+  <div class="finding medium">
+    <div class="top">
+      <span class="badge medium">medium</span>
+      <span class="kind">Battery drain</span>
+      <span class="title">Leaked wakelock: BugLens:LeakyWakelock</span>
+      <span class="time">12-11 04:46:17.387</span>
+    </div>
+    <div class="summary">com.buglens.app held partial wakelock &#39;BugLens:LeakyWakelock&#39; for 22s. The app never released it - Android freed it only when the process was killed by lmkd (low memory). This is a wakelock leak.</div>
+    
+    <details>
+      <summary>Evidence (3 lines)</summary>
+      <pre>12-11 04:46:17.387 - 10209 (com.buglens.app) - ACQ BugLens:LeakyWakelock (partial)
+12-11 04:46:39.473 - 10209 (com.buglens.app) - REL BugLens:LeakyWakelock
+12-11 04:46:39.378  lmkd   178   178 I lowmemorykiller: Kill &#39;com.buglens.app&#39; (14828), uid 10209, oom_score_adj 700 to free 1245948kB rss, 100972kB swap; reason: low watermark is breached and swap is low (173440kB &lt; 189896kB)</pre>
+    </details>
+    
+    <div class="hint"><b>What to check:</b> Always release wakelocks in a finally block, use acquire(timeout), and prefer WorkManager for background work.</div>
+  </div>
+  
+  <div class="finding low">
+    <div class="top">
+      <span class="badge low">low</span>
+      <span class="kind">Timeline</span>
+      <span class="title">Clock gap: 3 wakelocks released together</span>
+      <span class="time">12-11 01:27:36.497 -&gt; 12-11 03:36:05.029</span>
+    </div>
+    <div class="summary">3 unrelated wakelocks (GCM_WORK, RILJ_ACK_WL, time_detector) were acquired and released at the same moments, 128 min apart. The device or emulator was suspended (or its clock jumped), so these were ignored as leaks.</div>
+    
+    <details>
+      <summary>Evidence (6 lines)</summary>
+      <pre>12-11 01:27:36.497 - 1000 (com.android.dynsystem,...) - ACQ time_detector (partial)
+12-11 03:36:05.029 - 1000 (com.android.dynsystem,...) - REL time_detector
+12-11 01:27:36.485 - 10143 (com.google.android.gsf,...) - ACQ GCM_WORK (partial)
+12-11 03:36:05.152 - 10143 (com.google.android.gsf,...) - REL GCM_WORK
+12-11 01:27:36.480 - 1001 (com.android.providers.telephony,...) - ACQ RILJ_ACK_WL (partial)
+12-11 03:36:05.227 - 1001 (com.android.providers.telephony,...) - REL RILJ_ACK_WL</pre>
+    </details>
+    
+    <div class="hint"><b>What to check:</b> Timestamps across this gap are unreliable. Check whether the device slept, the emulator was paused, or the time was changed manually before trusting durations here.</div>
+  </div>
+  
+
+  <footer>Generated by BugLens &middot; crash &middot; ANR &middot; native crash &middot; low memory &middot; wakelock &middot; thermal</footer>
+</div>
+</body>
+</html>
