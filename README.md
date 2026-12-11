@@ -87,7 +87,45 @@ adb shell appops set com.buglens.app GET_USAGE_STATS allow
 ```
 
 (On Android 13+, DropBox needs `READ_DROPBOX_DATA`; `READ_LOGS` alone is no longer enough.)
+## Try the app on your phone
 
+**[Download BugLens.apk](https://github.com/ayaan0730/BugLens/releases/latest)** (Android 10+)
+
+### 1. Install
+1. Download `BugLens.apk` on your phone and open it.
+2. Allow **Install unknown apps** for your browser or file manager when asked.
+3. If Google Play Protect warns you, tap **More details → Install anyway**
+   (it warns about every app that isn't from the Play Store).
+
+The fault-injection buttons and the thermal check work immediately.
+
+### 2. Unlock full diagnosis (one time, no laptop needed)
+Reading *other* apps' crashes needs developer permissions that Android only lets ADB grant.
+On Android 11+ the phone can do this itself:
+
+1. **Settings → About phone →** tap **Build number** 7 times to enable Developer options.
+2. Install **[Shizuku](https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api)**,
+   open it, and choose **Start via Wireless debugging**. Follow its pairing steps
+   (Developer options → Wireless debugging → Pair device with pairing code).
+3. Install **aShell** (a terminal for Shizuku) and run:
+   ```
+   pm grant com.buglens.app android.permission.READ_DROPBOX_DATA
+   pm grant com.buglens.app android.permission.DUMP
+   appops set com.buglens.app GET_USAGE_STATS allow
+   ```
+4. Open BugLens → **Diagnose this device**.
+
+The permissions stay until you uninstall BugLens. You can turn off Wireless debugging
+and remove Shizuku afterwards.
+
+**With a laptop instead:** connect over USB (or `adb pair` / `adb connect` for wireless) and run the
+same three commands with `adb shell` in front.
+
+> **Privacy:** BugLens works fully offline. It has no internet permission and never uploads anything.
+
+BugLens focuses on a different part of the problem: **automatic diagnosis**, meaning severity, root cause, and
+filtering false alarms (kill-induced signals, clock gaps, system wakelocks), plus an **on-device** mode with
+plain-language explanations.
 ## Project structure
 
 ```
