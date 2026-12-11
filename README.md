@@ -1,5 +1,5 @@
 # BugLens – Android Bug Report Analyzer
-
+![tests](https://github.com/ayaan0730/BugLens/actions/workflows/tests.yml/badge.svg)
 BugLens reads a full Android bug report (`adb bugreport`, about 60 MB of logs) and turns it into a
 **one-page HTML diagnosis** in about 1.5 seconds. It finds app crashes, ANRs, native crashes
 (tombstones), wakelock battery drain, low-memory kills and thermal throttling, and it links every

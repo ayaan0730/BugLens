@@ -19,3 +19,4 @@ android/app/build/
 android/app/.cxx/
 *.iml
 .DS_Store
+.idea/
